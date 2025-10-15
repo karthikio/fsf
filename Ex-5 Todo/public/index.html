@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="todoApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS To-Do List</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  </head>
+<body ng-controller="TodoController">
+  <h1>📝 To-Do List</h1>
+
+  <input type="text" ng-model="newTodo" placeholder="Enter new task">
+  <button ng-click="addTodo()">Add</button>
+
+  <ul>
+    <li ng-repeat="todo in todos">
+      {{ todo.text }}
+      <button ng-click="deleteTodo(todo.id)">❌</button>
+    </li>
+  </ul>
+
+  <script>
+    const app = angular.module('todoApp', []);
+
+    app.controller('TodoController', function($scope, $http) {
+      const API_URL = 'http://localhost:3000/api/todos';
+
+      // Load todos from backend
+      function loadTodos() {
+        $http.get(API_URL).then(res => {
+          $scope.todos = res.data;
+        });
+      }
+
+      loadTodos();
+
+      // Add todo
+      $scope.addTodo = function() {
+        if ($scope.newTodo && $scope.newTodo.trim() !== '') {
+          $http.post(API_URL, { text: $scope.newTodo }).then(() => {
+            $scope.newTodo = '';
+            loadTodos();
+          });
+        }
+      };
+
+      // Delete todo
+      $scope.deleteTodo = function(id) {
+        $http.delete(`${API_URL}/${id}`).then(() => {
+          loadTodos();
+        });
+      };
+    });
+  </script>
+</body>
+</html>

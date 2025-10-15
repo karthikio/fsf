@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html ng-app="blogApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Add Blog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="AdminController">
+
+  <h1>✏️ Admin Panel - Add New Blog</h1>
+
+  <form ng-submit="addBlog()">
+    <label>Title:</label>
+    <input type="text" ng-model="newBlog.title" required><br>
+
+    <label>Author:</label>
+    <input type="text" ng-model="newBlog.author"><br>
+
+    <label>Content:</label><br>
+    <textarea ng-model="newBlog.content" rows="6" cols="50" required></textarea><br>
+
+    <button type="submit">Post Blog</button>
+  </form>
+
+  <p class="message">{{message}}</p>
+  <a href="index.html">View All Blogs</a>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="calcApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Calculator</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 280px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      height: 50px;
+      font-size: 24px;
+      text-align: right;
+      border: none;
+      background: #e9ecef;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #007BFF;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .operator {
+      background: #ff9500;
+    }
+
+    .operator:hover {
+      background: #cc7600;
+    }
+
+    .clear {
+      background: #dc3545;
+    }
+
+    .clear:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body ng-controller="CalcController">
+
+  <div class="calculator">
+    <input type="text" ng-model="display" readonly>
+
+    <div class="buttons">
+      <button ng-click="append('7')">7</button>
+      <button ng-click="append('8')">8</button>
+      <button ng-click="append('9')">9</button>
+      <button class="operator" ng-click="append('/')">÷</button>
+
+      <button ng-click="append('4')">4</button>
+      <button ng-click="append('5')">5</button>
+      <button ng-click="append('6')">6</button>
+      <button class="operator" ng-click="append('*')">×</button>
+
+      <button ng-click="append('1')">1</button>
+      <button ng-click="append('2')">2</button>
+      <button ng-click="append('3')">3</button>
+      <button class="operator" ng-click="append('-')">−</button>
+
+      <button ng-click="append('0')">0</button>
+      <button ng-click="append('.')">.</button>
+      <button class="clear" ng-click="clear()">C</button>
+      <button class="operator" ng-click="append('+')">+</button>
+
+      <button style="grid-column: span 4;" ng-click="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const app = angular.module("calcApp", []);
+
+    app.controller("CalcController", function($scope) {
+      $scope.display = "";
+
+      $scope.append = function(value) {
+        $scope.display += value;
+      };
+
+      $scope.clear = function() {
+        $scope.display = "";
+      };
+
+      $scope.calculate = function() {
+        try {
+          $scope.display = eval($scope.display).toString();
+        } catch {
+          $scope.display = "Error";
+        }
+      };
+    });
+  </script>
+
+</body>
+</html>

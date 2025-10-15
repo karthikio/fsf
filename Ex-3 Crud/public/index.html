@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student CRUD App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Student Details CRUD</h2>
+
+  <form id="studentForm">
+    <input type="hidden" id="studentId">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="number" id="rollNo" placeholder="Roll No" required>
+    <input type="text" id="department" placeholder="Department" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <button type="submit">Save Student</button>
+  </form>
+
+  <h3>All Students</h3>
+  <table border="1" id="studentsTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>

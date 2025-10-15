@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html ng-app="blogApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Website</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="BlogController">
+
+  <h1>📰 Latest Blogs</h1>
+
+  <div class="blog" ng-repeat="blog in blogs">
+    <h2>{{blog.title}}</h2>
+    <p><i>By {{blog.author}} on {{blog.date | date:'medium'}}</i></p>
+    <p>{{blog.content}}</p>
+    <hr>
+  </div>
+
+  <a href="admin.html">Go to Admin Panel</a>
+
+</body>
+</html>

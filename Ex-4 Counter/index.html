@@ -1,0 +1,28 @@
+<html lang="en" ng-app="counterApp">
+<head>
+  <title>Angular Counter App</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="CounterController">
+  <h1>AngularJS Counter App</h1>
+  <h2>{{ count }}</h2>
+  <button ng-click="increment()">+</button>
+  <button ng-click="decrement()">−</button>
+  <button ng-click="reset()">Reset</button>
+  <script>
+    angular.module('counterApp', [])
+      .controller('CounterController', function($scope) {
+        $scope.count = 0;
+        $scope.increment = function() {
+          $scope.count++;
+        };
+        $scope.decrement = function() {
+          $scope.count--;
+        };
+        $scope.reset = function() {
+          $scope.count = 0;
+        };
+      });
+  </script>
+</body>
+</html>
